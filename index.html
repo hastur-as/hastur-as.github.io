@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hastur | Network, SysAdmin &amp; ICS/OT Links</title>
+  <meta name="description" content="Muhammad Hasan Al Asy'ari (Hastur) — Computer Networks, Linux SysAdmin, ICS/OT Security &amp; Hardware Repair links." />
+
+  <!-- Retro Pixel & Terminal Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #050914;
+      --bg-window: #0b1220;
+      --bg-card: #101b30;
+      --bg-card-hover: #152544;
+      --blue-border: #1f6feb;
+      --cyan: #36bcf7;
+      --cisco-blue: #1ba0d7;
+      --green-crt: #39d353;
+      --text-main: #e6edf3;
+      --text-muted: #8b9dc3;
+      --shadow-hard: #0f3a6d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      background-image:
+        linear-gradient(rgba(54, 188, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(54, 188, 247, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text-main);
+      font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CRT Scanline Effect */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.16) 3px,
+        rgba(0, 0, 0, 0.16) 4px
+      );
+      z-index: 999;
+    }
+
+    .terminal-window {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-window);
+      border: 2px solid var(--blue-border);
+      box-shadow:
+        8px 8px 0px var(--shadow-hard),
+        0 0 28px rgba(31, 111, 235, 0.22);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Retro Title Bar */
+    .title-bar {
+      background: linear-gradient(90deg, #0d254c 0%, #164880 100%);
+      border-bottom: 2px solid var(--blue-border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .title-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Press Start 2P", monospace;
+      font-size: 10px;
+      color: var(--cyan);
+      letter-spacing: 0.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green-crt);
+      box-shadow: 0 0 8px var(--green-crt);
+      flex-shrink: 0;
+      animation: pulse 1.8s infinite;
+    }
+
+    .window-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .win-btn {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid var(--cyan);
+      background: #0b1220;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .content {
+      padding: 26px 22px 22px;
+    }
+
+    /* Profile Header */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .avatar-frame {
+      padding: 4px;
+      border: 2px solid var(--cyan);
+      background: #060b16;
+      box-shadow: 4px 4px 0px var(--blue-border);
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      display: block;
+      object-fit: cover;
+      image-rendering: auto;
+    }
+
+    .sys-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--green-crt);
+      border: 1px solid rgba(57, 211, 83, 0.45);
+      background: rgba(57, 211, 83, 0.08);
+      padding: 4px 10px;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-family: "Press Start 2P", monospace;
+      font-size: 20px;
+      color: var(--cyan);
+      text-shadow: 2px 2px 0px #0f3a6d;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .real-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #c9d8f0;
+      margin-bottom: 12px;
+    }
+
+    .bio-box {
+      width: 100%;
+      background: #070d19;
+      border: 1.5px dashed #24477a;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .bio-box .prompt {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .bio-box .quote {
+      display: block;
+      margin-top: 6px;
+      color: #a9c1e8;
+      font-style: italic;
+    }
+
+    .domain-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(27, 160, 215, 0.12);
+      border: 1px solid rgba(54, 188, 247, 0.4);
+      padding: 4px 8px;
+    }
+
+    /* Section Divider */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 14px;
+      font-family: "Press Start 2P", monospace;
+      font-size: 10px;
+      color: var(--cisco-blue);
+    }
+
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--blue-border) 0px,
+        var(--blue-border) 6px,
+        transparent 6px,
+        transparent 10px
+      );
+    }
+
+    /* Retro Link Buttons */
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      background: var(--bg-card);
+      border: 2px solid var(--blue-border);
+      box-shadow: 4px 4px 0px var(--shadow-hard);
+      text-decoration: none;
+      color: var(--text-main);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--cyan);
+      box-shadow: 6px 6px 0px var(--cisco-blue);
+      transform: translate(-2px, -2px);
+    }
+
+    .link-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--shadow-hard);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .icon-box {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--cyan);
+      background: #070d19;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--cyan);
+    }
+
+    .link-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .link-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-arrow {
+      font-family: "Press Start 2P", monospace;
+      font-size: 10px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .terminal-footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1.5px solid #192c4d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 13px;
+      background: var(--cyan);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to { visibility: hidden; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        padding: 20px 15px 18px;
+      }
+
+      h1 {
+        font-size: 17px;
+      }
+
+      .title-bar-left {
+        font-size: 8.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="terminal-window">
+    <!-- Retro Window Header -->
+    <header class="title-bar">
+      <div class="title-bar-left">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>HASTUR-AS // SIGNAL_TOWER.EXE</span>
+      </div>
+      <div class="window-controls" aria-hidden="true">
+        <span class="win-btn">_</span>
+        <span class="win-btn">□</span>
+        <span class="win-btn">×</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- Profile Identity -->
+      <section class="profile-header">
+        <div class="avatar-frame">
+          <img
+            class="avatar"
+            src="https://github.com/hastur-as.png"
+            alt="Foto Profil Hastur"
+            onerror="this.style.display='none'"
+          />
+        </div>
+
+        <span class="sys-tag">[ SIGNAL: LOCKED // UIN MALANG • INFORMATICS ]</span>
+        <h1>HASTUR</h1>
+        <p class="real-name">Muhammad Hasan Al Asy'ari</p>
+
+        <div class="bio-box">
+          <span class="prompt">hastur@network:~$</span> whoami<br />
+          Computer Networks &amp; Linux SysAdmin learner, exploring ICS/OT Security (PLC/SCADA), and BNSP-certified mobile hardware technician.
+          <span class="quote">&gt; "Expert at fixing routers by rebooting them &amp; reassembling phones with 2 leftover screws."</span>
+        </div>
+
+        <div class="domain-pills">
+          <span class="pill">[NET_ENG]</span>
+          <span class="pill">[SYSADMIN]</span>
+          <span class="pill">[ICS/OT_SEC]</span>
+          <span class="pill">[HW_REPAIR]</span>
+        </div>
+      </section>
+
+      <div class="section-label">TRANSMISSION_LINKS</div>
+
+      <!-- =========================================================
+           EDIT LINK KAMU DI SINI:
+           Cukup ganti tulisan di dalam href="https://..."
+           ========================================================= -->
+      <nav class="links-list" aria-label="Tautan Profil">
+
+        <!-- 1. GITHUB (Sudah Sesuai) -->
+        <a class="link-btn" href="https://github.com/hastur-as" target="_blank" rel="noopener noreferrer">
+          <span class="link-left">
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">GitHub</span>
+              <span class="link-sub">Repositories, lab notes &amp; tech logbook</span>
+            </span>
+          </span>
+          <span class="link-arrow">[GO]</span>
+        </a>
+
+        <!-- 2. LINKEDIN (Sudah Sesuai) -->
+        <a class="link-btn" href="https://www.linkedin.com/in/muhammad-hasan-al-asy-ari-a61a89416" target="_blank" rel="noopener noreferrer">
+          <span class="link-left">
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+              </svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">LinkedIn</span>
+              <span class="link-sub">Certifications, training &amp; experience</span>
+            </span>
+          </span>
+          <span class="link-arrow">[GO]</span>
+        </a>
+
+        <!-- 3. YOUTUBE (GANTI LINK YOUTUBE KAMU DI SINI) -->
+        <a class="link-btn" href="https://www.youtube.com/@GANTI_CHANNEL_KAMU" target="_blank" rel="noopener noreferrer">
+          <span class="link-left">
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+              </svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">YouTube</span>
+              <span class="link-sub">Videos, demos &amp; documentation</span>
+            </span>
+          </span>
+          <span class="link-arrow">[GO]</span>
+        </a>
+
+        <!-- 4. EMAIL / GMAIL (GANTI EMAIL KAMU DI SINI) -->
+        <a class="link-btn" href="mailto:GANTI_EMAIL_KAMU@gmail.com">
+          <span class="link-left">
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+              </svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">Email (Gmail)</span>
+              <span class="link-sub">Direct contact &amp; collaboration</span>
+            </span>
+          </span>
+          <span class="link-arrow">[GO]</span>
+        </a>
+
+        <!-- 5. INSTAGRAM (OPSIONAL - Hapus tanda komentar <!- - dan - -> di bawah jika ingin dipakai) -->
+        <!--
+        <a class="link-btn" href="https://instagram.com/GANTI_USERNAME_IG" target="_blank" rel="noopener noreferrer">
+          <span class="link-left">
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+              </svg>
+            </span>
+            <span class="link-text">
+              <span class="link-title">Instagram</span>
+              <span class="link-sub">Updates &amp; daily logs</span>
+            </span>
+          </span>
+          <span class="link-arrow">[GO]</span>
+        </a>
+        -->
+
+      </nav>
+
+      <footer class="terminal-footer">
+        <span>C:\SIGNAL_NODE&gt; TRANSMISSION_READY<span class="cursor" aria-hidden="true"></span></span>
+        <span>GITHUB PAGES // RETRO_ED</span>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
