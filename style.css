@@ -1,0 +1,362 @@
+    :root {
+      --bg-deep: #050914;
+      --bg-window: #0b1220;
+      --bg-card: #101b30;
+      --bg-card-hover: #152544;
+      --blue-border: #1f6feb;
+      --cyan: #36bcf7;
+      --cisco-blue: #1ba0d7;
+      --green-crt: #39d353;
+      --text-main: #e6edf3;
+      --text-muted: #8b9dc3;
+      --shadow-hard: #0f3a6d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      background-image:
+        linear-gradient(rgba(54, 188, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(54, 188, 247, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text-main);
+      font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CRT Scanline Effect */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.16) 3px,
+        rgba(0, 0, 0, 0.16) 4px
+      );
+      z-index: 999;
+    }
+
+    .terminal-window {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-window);
+      border: 2px solid var(--blue-border);
+      box-shadow:
+        8px 8px 0px var(--shadow-hard),
+        0 0 28px rgba(31, 111, 235, 0.22);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Retro Title Bar */
+    .title-bar {
+      background: linear-gradient(90deg, #0d254c 0%, #164880 100%);
+      border-bottom: 2px solid var(--blue-border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .title-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Press Start 2P", monospace;
+      font-size: 10px;
+      color: var(--cyan);
+      letter-spacing: 0.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green-crt);
+      box-shadow: 0 0 8px var(--green-crt);
+      flex-shrink: 0;
+      animation: pulse 1.8s infinite;
+    }
+
+    .window-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .win-btn {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid var(--cyan);
+      background: #0b1220;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .content {
+      padding: 26px 22px 22px;
+    }
+
+    /* Profile Header */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .avatar-frame {
+      padding: 4px;
+      border: 2px solid var(--cyan);
+      background: #060b16;
+      box-shadow: 4px 4px 0px var(--blue-border);
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      display: block;
+      object-fit: cover;
+      image-rendering: auto;
+    }
+
+    .sys-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--green-crt);
+      border: 1px solid rgba(57, 211, 83, 0.45);
+      background: rgba(57, 211, 83, 0.08);
+      padding: 4px 10px;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-family: "Press Start 2P", monospace;
+      font-size: 20px;
+      color: var(--cyan);
+      text-shadow: 2px 2px 0px #0f3a6d;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .real-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #c9d8f0;
+      margin-bottom: 12px;
+    }
+
+    .bio-box {
+      width: 100%;
+      background: #070d19;
+      border: 1.5px dashed #24477a;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .bio-box .prompt {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .bio-box .quote {
+      display: block;
+      margin-top: 6px;
+      color: #a9c1e8;
+      font-style: italic;
+    }
+
+    .domain-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(27, 160, 215, 0.12);
+      border: 1px solid rgba(54, 188, 247, 0.4);
+      padding: 4px 8px;
+    }
+
+    /* Section Divider */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 14px;
+      font-family: "Press Start 2P", monospace;
+      font-size: 10px;
+      color: var(--cisco-blue);
+    }
+
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--blue-border) 0px,
+        var(--blue-border) 6px,
+        transparent 6px,
+        transparent 10px
+      );
+    }
+
+    /* Retro Link Buttons */
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      background: var(--bg-card);
+      border: 2px solid var(--blue-border);
+      box-shadow: 4px 4px 0px var(--shadow-hard);
+      text-decoration: none;
+      color: var(--text-main);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--cyan);
+      box-shadow: 6px 6px 0px var(--cisco-blue);
+      transform: translate(-2px, -2px);
+    }
+
+    .link-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--shadow-hard);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .icon-box {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--cyan);
+      background: #070d19;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--cyan);
+    }
+
+    .link-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .link-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-arrow {
+      font-family: "Press Start 2P", monospace;
+      font-size: 10px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .terminal-footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1.5px solid #192c4d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 13px;
+      background: var(--cyan);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to { visibility: hidden; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        padding: 20px 15px 18px;
+      }
+
+      h1 {
+        font-size: 17px;
+      }
+
+      .title-bar-left {
+        font-size: 8.5px;
+      }
+    }
